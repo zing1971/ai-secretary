@@ -17,6 +17,7 @@ Usage:
   alice tasks list
   alice tasks add --title T [--notes N] [--due "RFC3339"]
   alice tasks done --id ID
+  alice tasks delete --id ID
   alice drive search --keyword K [--max N]
   alice drive read --id FILE_ID
   alice translate --text T --to LANG [--from LANG]
@@ -143,6 +144,8 @@ def _build_parser() -> argparse.ArgumentParser:
                     help='RFC3339，例 "2026-05-01T23:59:59Z"')
     td = tk_sub.add_parser("done", help="標記任務完成")
     td.add_argument("--id", required=True, dest="task_id")
+    tdel = tk_sub.add_parser("delete", help="刪除任務")
+    tdel.add_argument("--id", required=True, dest="task_id")
 
     # ── drive ─────────────────────────────────────────────────────────────────
     dr = sub.add_parser("drive", help="Google Drive")
@@ -335,13 +338,15 @@ def _dispatch(args: argparse.Namespace) -> str:
             )
 
     elif d == "tasks":
-        from tasks_skills import add_google_task, list_google_tasks, complete_google_task
+        from tasks_skills import add_google_task, list_google_tasks, complete_google_task, delete_google_task
         if args.action == "list":
             return list_google_tasks()
         if args.action == "add":
             return add_google_task(args.title, args.notes, args.due)
         if args.action == "done":
             return complete_google_task(args.task_id)
+        if args.action == "delete":
+            return delete_google_task(args.task_id)
 
     elif d == "drive":
         from drive_skills import search_drive_files, read_drive_file

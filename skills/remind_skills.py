@@ -28,6 +28,6 @@ def set_reminder(at: str, msg: str) -> str:
     end_str = (dt + timedelta(minutes=15)).strftime("%Y-%m-%d %H:%M")
     return create_calendar_event(
         title=f"⏰ {msg}",
-        start=at,
-        end=end_str,
+        start_time=at,
+        end_time=end_str,
     )

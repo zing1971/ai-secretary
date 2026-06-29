@@ -44,3 +44,11 @@ def complete_task(service, task_id: str) -> dict:
         ).execute()
     except Exception as exc:
         raise RuntimeError(f"標記任務完成失敗 (task_id={task_id})：{exc}") from exc
+
+
+def delete_task(service, task_id: str) -> None:
+    """永久刪除指定任務。"""
+    try:
+        service.tasks().delete(tasklist='@default', task=task_id).execute()
+    except Exception as exc:
+        raise RuntimeError(f"刪除任務失敗 (task_id={task_id})：{exc}") from exc

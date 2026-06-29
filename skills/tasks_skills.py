@@ -9,6 +9,7 @@ from _skill_base import _TASKS_IDX, _require_service
 from tasks_service import create_google_task as _create_task
 from tasks_service import list_tasks as _list_tasks
 from tasks_service import complete_task as _complete_task
+from tasks_service import delete_task as _delete_task
 
 
 def add_google_task(
@@ -57,3 +58,15 @@ def complete_google_task(task_id: str) -> str:
     service = _require_service(_TASKS_IDX, "Google Tasks")
     _complete_task(service, task_id)
     return f"✅ 任務已完成（task_id={task_id}）"
+
+
+def delete_google_task(task_id: str) -> str:
+    """
+    永久刪除指定的 Google Tasks 任務。
+
+    Args:
+        task_id: 任務 ID（從 list 結果取得）。
+    """
+    service = _require_service(_TASKS_IDX, "Google Tasks")
+    _delete_task(service, task_id)
+    return f"✅ 任務已刪除（task_id={task_id}）"
